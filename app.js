@@ -2,8 +2,8 @@ const STORAGE_KEY = "cisc3012-study-v1";
 
 const UI = {
   en: {
-    title: "CISC3012 Study Notes · Ch1–Ch3",
-    brand: "Ch1–Ch3 Study Notes",
+    title: "CISC3012 Study Notes · Ch1–Ch6",
+    brand: "Ch1–Ch6 Study Notes",
     toc: "Contents",
     menu: "Contents",
     menuLabel: "Open contents",
@@ -48,8 +48,8 @@ const UI = {
     tryAgain: "Try again",
   },
   zh: {
-    title: "CISC3012 學習站 · Ch1–Ch3",
-    brand: "Ch1–Ch3 學習站",
+    title: "CISC3012 學習站 · Ch1–Ch6",
+    brand: "Ch1–Ch6 學習站",
     toc: "章節目錄",
     menu: "目錄",
     menuLabel: "打開目錄",
@@ -301,11 +301,13 @@ function activeCards() {
 }
 
 function renderCardFilters() {
+  const chapters = [];
+  currentCards().forEach((card) => {
+    if (!chapters.includes(card.ch)) chapters.push(card.ch);
+  });
   const filters = [
     ["all", t("filterAll")],
-    ["Ch1", "Ch1"],
-    ["Ch2", "Ch2"],
-    ["Ch3", "Ch3"],
+    ...chapters.map((name) => [name, name]),
     ["again", t("filterAgain")],
   ];
   document.querySelector("#card-filters").innerHTML = filters.map(([id, name]) => {

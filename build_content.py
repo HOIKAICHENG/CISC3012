@@ -14,6 +14,8 @@ COMMANDS = [
     (r"\rceil", "⌉"),
     (r"\alpha", "α"),
     (r"\beta", "β"),
+    (r"\gamma", "γ"),
+    (r"\vdash", "⊢"),
     (r"\epsilon", "ε"),
     (r"\ldots", "…"),
     (r"\approx", "≈"),
@@ -25,9 +27,30 @@ COMMANDS = [
     (r"\le", "≤"),
     (r"\ell", "ℓ"),
     (r"\ln", "ln"),
+    (r"\cdots", "…"),
+    (r"\ldots", "…"),
+    (r"\max", "max"),
+    (r"\neq", "≠"),
+    (r"\ne", "≠"),
+    (r"\in", "∈"),
+    (r"\langle", "⟨"),
+    (r"\rangle", "⟩"),
+    (r"\colon", ":"),
+    (r"\bigcup", "∪"),
+    (r"\cup", "∪"),
+    (r"\forall", "∀"),
+    (r"\exists", "∃"),
+    (r"\neg", "¬"),
+    (r"\land", "∧"),
+    (r"\lor", "∨"),
+    (r"\Rightarrow", "⇒"),
+    (r"\Leftrightarrow", "⇔"),
+    (r"\equiv", "≡"),
     (r"\*", "*"),
     (r"\,", " "),
     (r"\ ", " "),
+    (r"\{", "{"),
+    (r"\}", "}"),
 ]
 
 
@@ -47,6 +70,19 @@ def take_brace(text, i):
 
 def render_tex(expr: str) -> str:
     text = expr.strip()
+    # \mathrm{SLD} and \text{...} keep only the inner words.
+    while True:
+        changed = False
+        for cmd in (r"\mathrm{", r"\text{"):
+            k = text.find(cmd)
+            if k == -1:
+                continue
+            inner, end = take_brace(text, k + len(cmd) - 1)
+            text = text[:k] + inner + text[end:]
+            changed = True
+            break
+        if not changed:
+            break
     for src, dst in COMMANDS:
         text = text.replace(src, dst)
 
